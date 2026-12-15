@@ -1,0 +1,68 @@
+name: Daily Horizon Summary
+
+on:
+  schedule:
+    # GitHub scheduled workflows use UTC.
+    # 23:00 UTC = 07:00 Asia/Shanghai (next day).
+    - cron: '0 23 * * *'
+  workflow_dispatch: # Allow manual trigger from the Actions tab
+
+concurrency:
+  group: daily-summary
+  cancel-in-progress: false
+
+jobs:
+  daily-summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write # Needed to commit the generated summaries
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Prepare GitHub Actions config
+        run: cp data/config.github.json data/config.json
+
+      - name: Run Horizon
+        env:
+          # All three values come from repository Secrets (Settings -> Secrets and variables -> Actions).
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run horizon --hours 24
+
+      - name: Commit generated summaries
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          shopt -s nullglob
+          files=(data/summaries/*.md)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No summary files were generated."
+            exit 0
+          fi
+          git add -f -- "${files[@]}"
+          if git diff --cached --quiet; then
+            echo "No new summaries to commit."
+          else
+            DAY="$(TZ=Asia/Shanghai date +'%Y-%m-%d')"
+            git commit -m "daily: horizon ${DAY}"
+            git push
+          fi

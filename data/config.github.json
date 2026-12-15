@@ -1,0 +1,276 @@
+{
+  "ai": {
+    "provider": "openai",
+    "model": "${AI_MODEL}",
+    "base_url": "${AI_BASE_URL}",
+    "api_key_env": "AI_API_KEY",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "throttle_sec": 1,
+    "languages": ["zh"],
+    "analysis_concurrency": 3,
+    "enrichment_concurrency": 3
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "tech-news",
+    "profile_settings": {
+      "tech-news": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      },
+      "tech-blog": {
+        "threshold": 5.0,
+        "topic_dedup": false
+      },
+      "engineering-news": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      },
+      "finance-news": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      }
+    }
+  },
+  "display": {
+    "icon_style": "emoji"
+  },
+  "sources": {
+    "github": [
+      {
+        "type": "repo_releases",
+        "owner": "vllm-project",
+        "repo": "vllm",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": "tech-news"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "sgl-project",
+        "repo": "sglang",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": "tech-news"
+      }
+    ],
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 30,
+      "min_score": 150,
+      "category": "tech-news",
+      "profile": "tech-news"
+    },
+    "rss": [
+      {
+        "name": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Ars Technica",
+        "url": "https://feeds.arstechnica.com/arstechnica/index",
+        "enabled": true,
+        "category": "tech-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "量子位",
+        "url": "https://www.qbitai.com/feed",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/rss/",
+        "enabled": true,
+        "category": "tech-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "GitHub Trending Daily",
+        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
+        "enabled": true,
+        "category": "github-trending",
+        "profile": "tech-news"
+      },
+      {
+        "name": "阮一峰的网络日志",
+        "url": "https://www.ruanyifeng.com/blog/atom.xml",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "美团技术团队",
+        "url": "https://tech.meituan.com/feed/",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "vLLM Blog",
+        "url": "https://vllm.ai/blog/rss.xml",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "NVIDIA Technical Blog",
+        "url": "https://developer.nvidia.com/blog/feed/",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "IEEE Spectrum Robotics",
+        "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+        "enabled": true,
+        "category": "robotics",
+        "profile": "engineering-news"
+      },
+      {
+        "name": "IEEE Spectrum",
+        "url": "https://spectrum.ieee.org/feeds/feed.rss",
+        "enabled": true,
+        "category": "engineering",
+        "profile": "engineering-news"
+      },
+      {
+        "name": "ScienceDaily Engineering",
+        "url": "https://www.sciencedaily.com/rss/matter_energy/engineering.xml",
+        "enabled": true,
+        "category": "engineering",
+        "profile": "engineering-news"
+      },
+      {
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/feed/",
+        "enabled": true,
+        "category": "engineering",
+        "profile": "engineering-news"
+      },
+      {
+        "name": "Google News 中文 · 机械与智造",
+        "url": "https://news.google.com/rss/search?q=%E6%9C%BA%E6%A2%B0%E5%B7%A5%E7%A8%8B+OR+%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0+OR+%E6%9C%BA%E5%99%A8%E4%BA%BA&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "enabled": true,
+        "category": "mechanical",
+        "profile": "engineering-news"
+      },
+      {
+        "name": "CNBC Finance",
+        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "MarketWatch Top Stories",
+        "url": "https://feeds.marketwatch.com/marketwatch/topstories/",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news"
+      },
+      {
+        "name": "Google News 中文 · 财经",
+        "url": "https://news.google.com/rss/search?q=A%E8%82%A1+OR+%E7%BE%8E%E8%82%A1+OR+%E5%AE%8F%E8%A7%82%E7%BB%8F%E6%B5%8E+OR+%E5%A4%AE%E8%A1%8C&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news"
+      }
+    ],
+    "reddit": {
+      "enabled": true,
+      "subreddits": [
+        {
+          "subreddit": "MachineLearning",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 60,
+          "category": "ai-news",
+          "profile": "tech-news"
+        },
+        {
+          "subreddit": "LocalLLaMA",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 60,
+          "category": "ai-news",
+          "profile": "tech-news"
+        },
+        {
+          "subreddit": "robotics",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 40,
+          "category": "robotics",
+          "profile": "engineering-news"
+        },
+        {
+          "subreddit": "mechanicalengineering",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 30,
+          "category": "mechanical",
+          "profile": "engineering-news"
+        }
+      ],
+      "users": [],
+      "fetch_comments": 8
+    },
+    "telegram": {
+      "enabled": false,
+      "channels": []
+    },
+    "twitter": {
+      "enabled": false
+    },
+    "openbb": {
+      "enabled": false
+    }
+  },
+  "collection": {
+    "time_window_hours": 24
+  },
+  "digest": {
+    "max_items": 24,
+    "profile_order": ["tech-news", "engineering-news", "finance-news", "tech-blog"],
+    "category_groups": {
+      "ai": {
+        "limit": 8,
+        "categories": ["ai-news", "tech-news", "github-trending"]
+      },
+      "engineering": {
+        "limit": 6,
+        "categories": ["robotics", "engineering", "mechanical"]
+      },
+      "finance": {
+        "limit": 5,
+        "categories": ["finance"]
+      },
+      "blog": {
+        "limit": 4,
+        "categories": ["tech-blog"]
+      }
+    },
+    "default_group": "other",
+    "default_group_limit": 3
+  }
+}
