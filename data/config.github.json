@@ -261,7 +261,7 @@
     ],
     "category_groups": {
       "ai": {
-        "limit": 20,
+        "limit": 24,
         "categories": [
           "ai-news",
           "tech-news",
@@ -269,7 +269,7 @@
         ]
       },
       "engineering": {
-        "limit": 12,
+        "limit": 16,
         "categories": [
           "robotics",
           "engineering",
@@ -277,7 +277,7 @@
         ]
       },
       "finance": {
-        "limit": 12,
+        "limit": 16,
         "categories": [
           "finance"
         ]
