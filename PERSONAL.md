@@ -26,7 +26,7 @@
 
 - 路径：`data/summaries/horizon-<北京时间日期>-zh.md`
 - 分组顺序：科技新闻 → 机械与工科 → 财经新闻 → 科技博客
-- 配额：总上限 50 条（`digest.max_items=50`）；分组上限 科技 20 / 工科 12 / 财经 12 / 博客 8 / 其他 5。
+- 配额：总上限 50 条（`digest.max_items=50`）；分组上限 科技 24 / 工科 16 / 财经 16 / 博客 8 / 其他 5。
 - 阈值：tech-news 4.5 / engineering-news 4.0 / finance-news 4.5 / tech-blog 4.0。
 
 ## 调整
