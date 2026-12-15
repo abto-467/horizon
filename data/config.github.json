@@ -7,7 +7,9 @@
     "temperature": 0.3,
     "max_tokens": 4096,
     "throttle_sec": 1,
-    "languages": ["zh"],
+    "languages": [
+      "zh"
+    ],
     "analysis_concurrency": 3,
     "enrichment_concurrency": 3
   },
@@ -16,19 +18,19 @@
     "default_profile": "tech-news",
     "profile_settings": {
       "tech-news": {
-        "threshold": 7.0,
+        "threshold": 4.5,
         "topic_dedup": true
       },
       "tech-blog": {
-        "threshold": 5.0,
+        "threshold": 4,
         "topic_dedup": false
       },
       "engineering-news": {
-        "threshold": 6.0,
+        "threshold": 4,
         "topic_dedup": true
       },
       "finance-news": {
-        "threshold": 7.0,
+        "threshold": 4.5,
         "topic_dedup": true
       }
     }
@@ -250,27 +252,44 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 24,
-    "profile_order": ["tech-news", "engineering-news", "finance-news", "tech-blog"],
+    "max_items": 50,
+    "profile_order": [
+      "tech-news",
+      "engineering-news",
+      "finance-news",
+      "tech-blog"
+    ],
     "category_groups": {
       "ai": {
-        "limit": 8,
-        "categories": ["ai-news", "tech-news", "github-trending"]
+        "limit": 20,
+        "categories": [
+          "ai-news",
+          "tech-news",
+          "github-trending"
+        ]
       },
       "engineering": {
-        "limit": 6,
-        "categories": ["robotics", "engineering", "mechanical"]
+        "limit": 12,
+        "categories": [
+          "robotics",
+          "engineering",
+          "mechanical"
+        ]
       },
       "finance": {
-        "limit": 5,
-        "categories": ["finance"]
+        "limit": 12,
+        "categories": [
+          "finance"
+        ]
       },
       "blog": {
-        "limit": 4,
-        "categories": ["tech-blog"]
+        "limit": 8,
+        "categories": [
+          "tech-blog"
+        ]
       }
     },
     "default_group": "other",
-    "default_group_limit": 3
+    "default_group_limit": 5
   }
 }
